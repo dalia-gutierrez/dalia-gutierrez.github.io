@@ -40,7 +40,7 @@ author:
   impactstory      : # URL
   orcid            : # "https://orcid.org/yourorcidurl"
   semantic         : # URL
-  ssrn             : "https://papers.ssrn.com/Sol3/Cf_Dev/AbsByAuth.cfm?per_id=7260401"
+  ssrn             : # "https://papers.ssrn.com/Sol3/Cf_Dev/AbsByAuth.cfm?per_id=7260401"
   pubmed           : # "https://www.ncbi.nlm.nih.gov/pubmed/?term=john+snow"
   researchgate     : # URL
   scopus           : # URL
