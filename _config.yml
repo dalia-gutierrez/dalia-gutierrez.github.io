@@ -27,8 +27,8 @@ author:
   name             : "Dalia Gutierrez"
   pronouns         : # example: "she/her"  
   bio              : "Hi, I'm Dalia! I have a master's in economics from Universidad Torcuato Di Tella and my main research interest lies in applying economic theory to empirical questions. I am curious and always eager to learn something new!"
-  location         : "Earth"
-  employer         : "Universidad Torcuato Di Tella"
+  location         : # "Earth"
+  employer         : "CAF"
   uri              : # URL
   email            : "alegut2000@hotmail.com" 
 
