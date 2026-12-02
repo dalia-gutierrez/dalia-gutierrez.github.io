@@ -7,8 +7,6 @@ redirect_from:
   - /about.html
 ---
 
-> The fourth day out, and the Astroea—so the galley was named—speeding through the Ionian Sea. The sky was clear, and the wind blew as if bearing the good-will of all the gods.<br>
-> As it was possible to overtake the fleet before reaching the bay east of the island of Cythera, designated for assemblage, Arrius, somewhat impatient, spent much time on deck. He took note diligently of matters pertaining to his ship, and as a rule was well pleased. In the cabin, swinging in the great chair, his thought continually reverted to the rower on number sixty.<br>
 > “Knowest thou the man just come from yon bench?” he at length asked of the hortator.<br>
 > A relief was going on at the moment.<br>
 > “From number sixty?” returned the chief.<br>
