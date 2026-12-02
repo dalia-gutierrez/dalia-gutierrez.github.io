@@ -1,15 +1,49 @@
 ---
 permalink: /
-title: "Academic Pages is a ready-to-fork GitHub Pages template for academic personal websites"
+title: "Dalia Gutierrez Valencia"
 author_profile: true
 redirect_from: 
   - /about/
   - /about.html
 ---
 
-This is the front page of a website that is powered by the [Academic Pages template](https://github.com/academicpages/academicpages.github.io) and hosted on GitHub pages. [GitHub pages](https://pages.github.com) is a free service in which websites are built and hosted from code and data stored in a GitHub repository, automatically updating when a new commit is made to the repository. This template was forked from the [Minimal Mistakes Jekyll Theme](https://mmistakes.github.io/minimal-mistakes/) created by Michael Rose, and then extended to support the kinds of content that academics have: publications, talks, teaching, a portfolio, blog posts, and a dynamically-generated CV. Incidentally, these same features make it a great template for anyone that needs to show off a professional template!
+> The fourth day out, and the Astroea—so the galley was named—speeding through the Ionian Sea. The sky was clear, and the wind blew as if bearing the good-will of all the gods.
 
- You can fork [this template](https://github.com/academicpages/academicpages.github.io) right now, modify the configuration and Markdown files, add your own PDFs and other content, and have your own site for free, with no ads!
+> As it was possible to overtake the fleet before reaching the bay east of the island of Cythera, designated for assemblage, Arrius, somewhat impatient, spent much time on deck. He took note diligently of matters pertaining to his ship, and as a rule was well pleased. In the cabin, swinging in the great chair, his thought continually reverted to the rower on number sixty.
+
+> “Knowest thou the man just come from yon bench?” he at length asked of the hortator.
+
+> A relief was going on at the moment.
+
+> “From number sixty?” returned the chief.
+
+> “Yes.”
+
+> The chief looked sharply at the rower then going forward.
+
+> “As thou knowest,” he replied “the ship is but a month from the maker’s hand, and the men are as new to me as the ship.”
+
+> “He is a Jew,” Arrius remarked, thoughtfully.
+
+> “The noble Quintus is shrewd.”
+
+> “He is very young,” Arrius continued.
+
+> “But our best rower,” said the other. “I have seen his oar bend almost to breaking.”
+
+> “Of what disposition is he?”
+
+> “He is obedient; further I know not. Once he made request of me.”
+
+> “For what?”
+
+> “He wished me to change him alternately from the right to the left.”
+
+> “Did he give a reason?”
+
+> “He had observed that the men who are confined to one side become misshapen. He also said that some day of storm or battle there might be sudden need to change him, and he might then be unserviceable.”
+> <p align="right">— Lew Wallace, *Ben-Hur: A Tale of the Christ*</p>
+
 
 A data-driven personal website
 ======
