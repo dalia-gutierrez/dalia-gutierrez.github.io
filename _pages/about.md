@@ -7,6 +7,7 @@ redirect_from:
   - /about.html
 ---
 
+
 The following excerpt of a conversation between the Roman tribune Quintus Arrius and chief of the rowers of a galley illustrates my main values as a professional:
 > “He is very young,” Arrius continued.<br>
 > “But our best rower,” said the other. “I have seen his oar bend almost to breaking.”<br>
