@@ -1,6 +1,6 @@
 ---
 permalink: /
-title: "Dalia Gutierrez Valencia"
+title: "About Me"
 author_profile: true
 redirect_from: 
   - /about/
