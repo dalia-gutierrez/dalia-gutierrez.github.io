@@ -6,7 +6,7 @@ redirect_from:
   - /about/
   - /about.html
 ---
-
+I am Dalia Gutierrez Valencia, an economist from Buenos Aires working on financial economics. I am interested in using economic theory to understand empirical questions, and in contributing to a more rigorous foundation for economic analysis.
 
 The following excerpt of a conversation between the Roman tribune Quintus Arrius and chief of the rowers of a galley illustrates my main values as a professional:
 > “He is very young,” Arrius continued.<br>
