@@ -7,8 +7,7 @@ redirect_from:
   - /about.html
 ---
 
-The following excerpt of a conversation between the Roman tribune Quintus Arrius and chief of the rowers of a galley, the hortator, illustrates my main values as a professional:
-
+The following excerpt of a conversation between the Roman tribune Quintus Arrius and chief of the rowers of a galley illustrates my main values as a professional:
 > “He is very young,” Arrius continued.<br>
 > “But our best rower,” said the other. “I have seen his oar bend almost to breaking.”<br>
 > “Of what disposition is he?”<br>
@@ -18,3 +17,4 @@ The following excerpt of a conversation between the Roman tribune Quintus Arrius
 > “Did he give a reason?”<br>
 > “He had observed that the men who are confined to one side become misshapen. He also said that some day of storm or battle there might be sudden need to change him, and he might then be unserviceable.”
 > <p align="right">— Lew Wallace, Ben-Hur: A Tale of the Christ</p>
+Being able to row as well on the starboard side as on the port side is of utmost importance for an economist; upholding one's values and aesthetic preferences, even in the most difficult situations, is a prerequisite for overcoming every challenge.
