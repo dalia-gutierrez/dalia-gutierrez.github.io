@@ -11,20 +11,24 @@ main:
   - title: "Research"
     url: /publications/
 
-  - title: "Talks"
-    url: /talks/    
+  # Disabled for now (uncomment to reinstate)
+  # - title: "Talks"
+  #   url: /talks/
 
   - title: "Teaching"
     url: /teaching/    
     
-  - title: "Portfolio"
-    url: /portfolio/
+  # Disabled for now (uncomment to reinstate)
+  # - title: "Portfolio"
+  #   url: /portfolio/
         
-  - title: "Blog Posts"
-    url: /year-archive/
+  # Disabled for now (uncomment to reinstate)
+  # - title: "Blog Posts"
+  #   url: /year-archive/
     
   - title: "CV"
     url: /cv/
     
-  - title: "Guide"
-    url: /markdown/
+  # Disabled for now (uncomment to reinstate)
+  # - title: "Guide"
+  #   url: /markdown/
