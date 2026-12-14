@@ -120,3 +120,52 @@
     }
   }
 }
+
+/* Titles in the Research and Experience lists are not links,
+   so they should not underline on hover. */
+.archive__item:hover .archive__item-title {
+  text-decoration: none;
+}
+
+/* Light theme: a soft light-gray background instead of pure white
+   (the dark theme keeps its own colours). */
+:root {
+  --global-bg-color: #f4f4f3;
+  --global-footer-bg-color: #e9e9e7;
+  --global-border-color: #dddddb;
+}
+
+/* Desktop: equal margins on the left and the right, with the menu
+   items aligned to the right edge of the text. */
+@include breakpoint($large) {
+  #main,
+  .masthead__inner-wrap {
+    padding-left: 2.25rem;
+    padding-right: 2.25rem;
+  }
+
+  .page {
+    padding-right: 0;
+  }
+
+  #main:not(:has(.sidebar)) > .archive,
+  #main:not(:has(.sidebar)) > .page {
+    width: 100%;
+    padding-right: 0;
+  }
+
+  /* The name stays on the left; the other items move to the right.
+     The list keeps its natural width so the menu script still measures it correctly. */
+  .greedy-nav .visible-links {
+    margin-left: auto;
+
+    li:first-child {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      display: flex;
+      align-items: center;
+    }
+  }
+}
