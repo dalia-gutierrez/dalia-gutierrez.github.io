@@ -1,12 +1,24 @@
 ---
 layout: archive
-title: "Teaching"
-permalink: /teaching/
+title: "Experience"
+permalink: /experience/
+redirect_from:
+  - /teaching/
 author_profile: false
 ---
 
 {% include base_path %}
 
+<h2>Teaching</h2><hr />
 {% for post in site.teaching reversed %}
-  {% include archive-single.html %}
+  {% if post.section != 'international' %}
+    {% include archive-single.html %}
+  {% endif %}
+{% endfor %}
+
+<h2>International Organizations</h2><hr />
+{% for post in site.teaching reversed %}
+  {% if post.section == 'international' %}
+    {% include archive-single.html %}
+  {% endif %}
 {% endfor %}
