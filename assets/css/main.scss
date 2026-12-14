@@ -36,3 +36,14 @@
     "layout/archive",
     "layout/sidebar"
 ;
+
+/* Pages without the author sidebar: start the content at the left edge
+   (aligned with the site title and with the sidebar on other pages)
+   instead of leaving an empty column where the picture would be. */
+@include breakpoint($large) {
+  #main:not(:has(.sidebar)) > .archive,
+  #main:not(:has(.sidebar)) > .page {
+    float: left;
+    padding-left: 0;
+  }
+}
