@@ -130,9 +130,17 @@
 /* Light theme: a soft light-gray background instead of pure white
    (the dark theme keeps its own colours). */
 :root {
-  --global-bg-color: #f4f4f3;
-  --global-footer-bg-color: #e9e9e7;
-  --global-border-color: #dddddb;
+  --global-bg-color: #ececea;
+  --global-footer-bg-color: #e0e0dd;
+  --global-border-color: #d3d3d0;
+  --global-text-color: #2a2e32;
+  --masthead-bg: rgb(28, 49, 82);
+  --masthead-bg-scrolled: rgba(28, 49, 82, 0.9);
+}
+
+html[data-theme="dark"] {
+  --masthead-bg: rgb(36, 36, 36);
+  --masthead-bg-scrolled: rgba(36, 36, 36, 0.9);
 }
 
 /* Desktop: equal margins on the left and the right, with the menu
@@ -167,5 +175,98 @@
       display: flex;
       align-items: center;
     }
+  }
+}
+
+/* Light theme: footer text a little darker so it stays readable on gray. */
+html:not([data-theme="dark"]) .page__footer,
+html:not([data-theme="dark"]) .page__footer .fab {
+  color: #6c7176;
+}
+
+/* Section headings inside a page (e.g. "Working Papers", "Teaching"):
+   larger than the entry titles below them, smaller than the page title. */
+.archive > h2 {
+  font-size: 1.4em;
+}
+
+/* Desktop only: taller, coloured top bar with white text; the footer
+   sits at the end of the page (only seen after scrolling) and lines up
+   with the text. */
+@include breakpoint($large) {
+  .masthead {
+    background: var(--masthead-bg);
+    transition: background-color 0.3s ease;
+
+    &::after {
+      display: none;
+    }
+
+    &.masthead--scrolled {
+      background: var(--masthead-bg-scrolled);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+    }
+  }
+
+  .masthead__inner-wrap {
+    padding-top: 1.3em;
+    padding-bottom: 1.3em;
+  }
+
+  .greedy-nav,
+  .masthead__menu-item,
+  .greedy-nav > .greedy-nav__toggle {
+    background: transparent;
+  }
+
+  .greedy-nav .navicon,
+  .greedy-nav .navicon:before,
+  .greedy-nav .navicon:after {
+    background: #fff;
+  }
+
+  .greedy-nav a,
+  .greedy-nav #theme-toggle > button {
+    color: #fff;
+
+    &:hover {
+      color: #c9d5e8;
+    }
+  }
+
+  .greedy-nav .visible-links a:before {
+    background: rgba(255, 255, 255, 0.35);
+  }
+
+  .masthead__menu-item.selected a,
+  .masthead__menu-item.selected a:hover {
+    color: #fff;
+    border-bottom-color: #fff;
+  }
+
+  #main {
+    min-height: 100vh;
+  }
+
+  body {
+    margin-bottom: 0 !important;
+  }
+
+  .page__footer {
+    position: relative;
+    bottom: auto;
+
+    footer {
+      max-width: $large;
+      padding-left: 2.25rem;
+      padding-right: 2.25rem;
+    }
+  }
+}
+
+@include breakpoint($x-large) {
+  .page__footer footer {
+    max-width: $x-large;
   }
 }
