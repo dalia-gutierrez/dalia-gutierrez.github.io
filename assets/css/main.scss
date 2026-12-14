@@ -54,6 +54,7 @@
 @media screen and (max-width: #{$large - 1px}) {
   .sidebar {
     margin-bottom: 2.5em;
+    padding-top: 0 !important; // the navigation script adds top padding once the Follow button is hidden
   }
 
   .author__avatar {
