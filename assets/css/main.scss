@@ -52,10 +52,17 @@
    shown directly below the introduction (no "Follow" drop-down), and
    more room before the page content. */
 @media screen and (max-width: #{$large - 1px}) {
+  /* Photo sits as far below the bar as "About Me" sits below the links. */
   .sidebar {
     margin-top: 0;
     margin-bottom: 2.5em;
-    padding-top: 0 !important; // the navigation script adds top padding once the Follow button is hidden
+    // padding (not margin, which would merge with the space above the page);
+    // !important overrides the padding the navigation script adds
+    padding-top: 12px !important;
+
+    @media screen and (min-width: 768px) {
+      padding-top: 21px !important;
+    }
   }
 
   .author__avatar {
@@ -157,26 +164,17 @@ html[data-theme="dark"] {
     padding-right: 0;
   }
 
+  /* Photo column starts level with the page title. */
+  .sidebar.sticky {
+    top: 61px;
+  }
+
   #main:not(:has(.sidebar)) > .archive,
   #main:not(:has(.sidebar)) > .page {
     width: 100%;
     padding-right: 0;
   }
 
-  /* The name stays on the left; the other items move to the right.
-     The list keeps its natural width so the menu script still measures it correctly. */
-  .greedy-nav .visible-links {
-    margin-left: auto;
-
-    li:first-child {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 0;
-      display: flex;
-      align-items: center;
-    }
-  }
 }
 
 /* Light theme: footer text a little darker so it stays readable on gray. */
@@ -288,13 +286,54 @@ body {
   border-bottom-color: #fff;
 }
 
-/* Space between the bar and the page title equals the space between
-   the bar's edge and the lettering inside it. */
+/* Phones: space between the bar and the page title equals the space
+   between the bar's edge and the lettering inside it. Desktop: the space
+   is half the bar's height. */
 #main {
   margin-top: 43px;
 
   @include breakpoint($large) {
-    margin-top: 46px;
+    margin-top: 61px; /* desktop: half the bar's height */
+  }
+}
+
+/* The name stays on the left; the other items sit on the right (on every
+   screen size). The name keeps the width it has when the bar is full size,
+   so the menu script always measures the same space for it. */
+.greedy-nav .visible-links {
+  margin-left: auto;
+
+  li:first-child {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    min-width: calc(6.95em + 1rem + 2em);
+
+    @include breakpoint($large) {
+      min-width: calc(7.65em + 1rem + 2em);
+    }
+  }
+}
+
+/* Leave room for the burger button when it is showing. */
+.greedy-nav:has(> .greedy-nav__toggle:not(.hidden)) .visible-links {
+  margin-right: 3rem;
+}
+
+/* iPhone in landscape: the bar's colour reaches the screen edges, and the
+   content stays clear of the notch. */
+.masthead__inner-wrap,
+#main,
+.page__footer footer {
+  padding-left: max(1em, env(safe-area-inset-left));
+  padding-right: max(1em, env(safe-area-inset-right));
+
+  @include breakpoint($large) {
+    padding-left: max(2.25rem, env(safe-area-inset-left));
+    padding-right: max(2.25rem, env(safe-area-inset-right));
   }
 }
 
@@ -312,6 +351,18 @@ body {
   }
 }
 
+/* The footer sits at the end of the page on every screen size (the
+   template pinned it to the bottom of the screen between 769 and 924 px,
+   e.g. a phone held sideways, where it covered part of the page). */
+.page__footer {
+  position: relative;
+  bottom: auto;
+}
+
+body {
+  margin-bottom: 0 !important;
+}
+
 /* Desktop only: the footer sits at the end of the page (only seen after
    scrolling) and lines up with the text. */
 @include breakpoint($large) {
@@ -319,14 +370,7 @@ body {
     min-height: 100vh;
   }
 
-  body {
-    margin-bottom: 0 !important;
-  }
-
   .page__footer {
-    position: relative;
-    bottom: auto;
-
     footer {
       max-width: $large;
       padding-left: 2.25rem;
