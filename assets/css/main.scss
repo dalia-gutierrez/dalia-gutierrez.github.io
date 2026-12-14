@@ -209,15 +209,31 @@ html:not([data-theme="dark"]) .page__footer .fab {
   }
 }
 
+/* --bar-scale goes from 1 (top of the page) down to 0.75 as the visitor
+   scrolls (set by a small script in _includes/footer/custom.html), so the
+   bar shrinks from twice to 1.5 times its original height. */
+:root {
+  --bar-scale: 1;
+}
+
 .masthead__inner-wrap {
   display: flex;
   align-items: center;
-  height: 116px;
+  height: calc(116px * var(--bar-scale));
   padding-top: 0;
   padding-bottom: 0;
 
   @include breakpoint($large) {
-    height: 130px;
+    height: calc(130px * var(--bar-scale));
+  }
+}
+
+/* Page content always starts below the full-size bar. */
+body {
+  padding-top: 116px !important;
+
+  @include breakpoint($large) {
+    padding-top: 130px !important;
   }
 }
 
@@ -285,14 +301,14 @@ html:not([data-theme="dark"]) .page__footer .fab {
 /* "DALIA": the largest lettering on the site, no underline. */
 .masthead__menu-item--lg a,
 .masthead__menu-item--lg.selected a {
-  font-size: 2em;
+  font-size: calc(2em * var(--bar-scale));
   font-weight: 800;
   letter-spacing: 0.08em;
   line-height: 1.1;
   border-bottom: 0;
 
   @include breakpoint($large) {
-    font-size: 2.2em;
+    font-size: calc(2.2em * var(--bar-scale));
   }
 }
 
