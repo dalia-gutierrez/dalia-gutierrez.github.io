@@ -15,8 +15,8 @@ main:
   # - title: "Talks"
   #   url: /talks/
 
-  - title: "Teaching"
-    url: /teaching/    
+  - title: "Experience"
+    url: /experience/
     
   # Disabled for now (uncomment to reinstate)
   # - title: "Portfolio"
