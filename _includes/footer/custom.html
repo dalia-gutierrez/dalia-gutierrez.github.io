@@ -3,4 +3,15 @@
 <!-- Support for MathJax -->
 <script id="MathJax-script" defer src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-mml-chtml.js"></script>
 
+<!-- Top bar becomes slightly see-through once the page is scrolled -->
+<script>
+  (function () {
+    var bar = document.querySelector('.masthead');
+    if (!bar) return;
+    function update() { bar.classList.toggle('masthead--scrolled', window.scrollY > 8); }
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+  })();
+</script>
+
 <!-- end custom footer snippets -->
