@@ -47,3 +47,75 @@
     padding-left: 0;
   }
 }
+
+/* Phones and small tablets: larger picture and introduction, the links
+   shown directly below the introduction (no "Follow" drop-down), and
+   more room before the page content. */
+@media screen and (max-width: #{$large - 1px}) {
+  .sidebar {
+    margin-bottom: 2.5em;
+  }
+
+  .author__avatar {
+    width: 110px;
+
+    img {
+      width: 110px;
+      max-width: 110px;
+    }
+  }
+
+  .author__content {
+    vertical-align: middle;
+    padding-left: 18px;
+    padding-right: 0;
+    line-height: 1.4;
+  }
+
+  .sidebar .author__name {
+    font-size: 1.1em;
+    margin-bottom: 0.35em;
+  }
+
+  .sidebar .author__bio {
+    font-size: 0.875em;
+    line-height: 1.5;
+  }
+
+  .author__urls-wrapper {
+    display: block;
+    margin-top: 1em;
+    cursor: default;
+
+    button {
+      display: none;
+    }
+  }
+
+  .author__urls.social-icons {
+    display: grid !important;
+    grid-template-columns: repeat(2, max-content);
+    gap: 0.4em 2em;
+    position: static;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    z-index: auto;
+
+    &:before,
+    &:after {
+      display: none;
+    }
+
+    li {
+      font-size: 0.875em;
+    }
+
+    a {
+      margin-bottom: 0;
+      font-size: 1em;
+    }
+  }
+}
