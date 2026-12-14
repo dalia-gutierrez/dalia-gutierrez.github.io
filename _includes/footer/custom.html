@@ -3,14 +3,27 @@
 <!-- Support for MathJax -->
 <script id="MathJax-script" defer src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-mml-chtml.js"></script>
 
-<!-- Top bar becomes slightly see-through once the page is scrolled -->
+<!-- Top bar shrinks smoothly (from 2x to 1.5x its original height) and
+     becomes slightly see-through as the page is scrolled -->
 <script>
   (function () {
     var bar = document.querySelector('.masthead');
     if (!bar) return;
-    function update() { bar.classList.toggle('masthead--scrolled', window.scrollY > 8); }
+    var root = document.documentElement;
+    var distance = 160;   // pixels of scrolling over which the bar shrinks
+    var smallest = 0.75;  // 1.5x / 2x
+    var pending = false;
+    function update() {
+      pending = false;
+      var y = Math.max(window.scrollY, 0);
+      var t = Math.min(y / distance, 1);
+      root.style.setProperty('--bar-scale', (1 - (1 - smallest) * t).toFixed(4));
+      bar.classList.toggle('masthead--scrolled', y > 8);
+    }
     update();
-    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('scroll', function () {
+      if (!pending) { pending = true; window.requestAnimationFrame(update); }
+    }, { passive: true });
   })();
 </script>
 
