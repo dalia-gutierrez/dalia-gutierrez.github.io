@@ -53,6 +53,7 @@
    more room before the page content. */
 @media screen and (max-width: #{$large - 1px}) {
   .sidebar {
+    margin-top: 0;
     margin-bottom: 2.5em;
     padding-top: 0 !important; // the navigation script adds top padding once the Follow button is hidden
   }
@@ -190,61 +191,114 @@ html:not([data-theme="dark"]) .page__footer .fab {
   font-size: 1.4em;
 }
 
-/* Desktop only: taller, coloured top bar with white text; the footer
-   sits at the end of the page (only seen after scrolling) and lines up
-   with the text. */
+/* Top bar (all screen sizes): dark blue in the light theme, charcoal in
+   the dark theme, white text, everything centred vertically, slightly
+   see-through once the page is scrolled. */
+.masthead {
+  background: var(--masthead-bg);
+  transition: background-color 0.3s ease;
+
+  &::after {
+    display: none;
+  }
+
+  &.masthead--scrolled {
+    background: var(--masthead-bg-scrolled);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+}
+
+.masthead__inner-wrap {
+  display: flex;
+  align-items: center;
+  height: 116px;
+  padding-top: 0;
+  padding-bottom: 0;
+
+  @include breakpoint($large) {
+    height: 130px;
+  }
+}
+
+.masthead__menu,
+.greedy-nav {
+  width: 100%;
+  height: 100%;
+}
+
+.greedy-nav {
+  display: flex;
+  align-items: center;
+}
+
+.greedy-nav,
+.masthead__menu-item,
+.greedy-nav > .greedy-nav__toggle {
+  background: transparent;
+}
+
+.greedy-nav > .greedy-nav__toggle {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.greedy-nav .navicon,
+.greedy-nav .navicon:before,
+.greedy-nav .navicon:after {
+  background: #fff;
+}
+
+.greedy-nav > .greedy-nav__toggle.close .navicon {
+  background: transparent;
+}
+
+.greedy-nav .visible-links a,
+.greedy-nav #theme-toggle > button {
+  color: #fff;
+
+  &:hover {
+    color: #c9d5e8;
+  }
+}
+
+.greedy-nav .visible-links a:before {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.masthead__menu-item.selected a,
+.masthead__menu-item.selected a:hover {
+  color: #fff;
+  border-bottom-color: #fff;
+}
+
+/* Space between the bar and the page title equals the space between
+   the bar's edge and the lettering inside it. */
+#main {
+  margin-top: 43px;
+
+  @include breakpoint($large) {
+    margin-top: 46px;
+  }
+}
+
+/* "DALIA": the largest lettering on the site, no underline. */
+.masthead__menu-item--lg a,
+.masthead__menu-item--lg.selected a {
+  font-size: 2em;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  border-bottom: 0;
+
+  @include breakpoint($large) {
+    font-size: 2.2em;
+  }
+}
+
+/* Desktop only: the footer sits at the end of the page (only seen after
+   scrolling) and lines up with the text. */
 @include breakpoint($large) {
-  .masthead {
-    background: var(--masthead-bg);
-    transition: background-color 0.3s ease;
-
-    &::after {
-      display: none;
-    }
-
-    &.masthead--scrolled {
-      background: var(--masthead-bg-scrolled);
-      -webkit-backdrop-filter: blur(6px);
-      backdrop-filter: blur(6px);
-    }
-  }
-
-  .masthead__inner-wrap {
-    padding-top: 1.3em;
-    padding-bottom: 1.3em;
-  }
-
-  .greedy-nav,
-  .masthead__menu-item,
-  .greedy-nav > .greedy-nav__toggle {
-    background: transparent;
-  }
-
-  .greedy-nav .navicon,
-  .greedy-nav .navicon:before,
-  .greedy-nav .navicon:after {
-    background: #fff;
-  }
-
-  .greedy-nav a,
-  .greedy-nav #theme-toggle > button {
-    color: #fff;
-
-    &:hover {
-      color: #c9d5e8;
-    }
-  }
-
-  .greedy-nav .visible-links a:before {
-    background: rgba(255, 255, 255, 0.35);
-  }
-
-  .masthead__menu-item.selected a,
-  .masthead__menu-item.selected a:hover {
-    color: #fff;
-    border-bottom-color: #fff;
-  }
-
   #main {
     min-height: 100vh;
   }
