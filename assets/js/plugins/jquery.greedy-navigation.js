@@ -13,21 +13,40 @@ var $hlinks = $('#site-nav .hidden-links');
 
 var breaks = [];
 
+// Room for the menu items. On narrow (portrait phone) screens there is no
+// room, so Research, Experience and CV always go in the burger menu.
+function spaceForLinks() {
+  if (window.innerWidth < 600) {
+    return 0;
+  }
+  return $btn.hasClass('hidden') ? $nav.width() : $nav.width() - $btn.width() - 30;
+}
+
+// Total width of the visible menu items (the name is positioned separately,
+// so the width of the list itself does not include it).
+function linksWidth() {
+  var total = 0;
+  $vlinks.children().each(function () {
+    total += $(this).outerWidth(true);
+  });
+  return total;
+}
+
 function updateNav() {
 
-  var availableSpace = $btn.hasClass('hidden') ? $nav.width() : $nav.width() - $btn.width() - 30;
+  var availableSpace = spaceForLinks();
 
   // The visible list is overflowing the nav
-  if ($vlinks.width() > availableSpace) {
+  if (linksWidth() > availableSpace) {
 
-    while ($vlinks.width() > availableSpace && $vlinks.children("*:not(.persist)").length > 0) {
+    while (linksWidth() > availableSpace && $vlinks.children("*:not(.persist)").length > 0) {
       // Record the width of the list
-      breaks.push($vlinks.width());
+      breaks.push(linksWidth());
 
       // Move item to the hidden list
       $vlinks.children("*:not(.persist)").last().prependTo($hlinks);
 
-      availableSpace = $btn.hasClass("hidden") ? $nav.width() : $nav.width() - $btn.width() - 30;
+      availableSpace = spaceForLinks();
 
       // Show the dropdown btn
       $btn.removeClass("hidden");
@@ -59,7 +78,9 @@ function updateNav() {
   $btn.attr("count", breaks.length);
 
   // update masthead height and the body/sidebar top padding
-  var mastheadHeight = $('.masthead').height();
+  // (full height, even if the bar is currently shrunk by scrolling)
+  var barScale = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bar-scale')) || 1;
+  var mastheadHeight = $('.masthead').height() / barScale;
   $('body').css('padding-top', mastheadHeight + 'px');
   if ($(".author__urls-wrapper button").is(":visible")) {
     $(".sidebar").css("padding-top", "");
