@@ -28,6 +28,9 @@ main:
     
   - title: "CV"
     url: /cv/
+
+  - title: "Contact"
+    url: /contact/
     
   # Disabled for now (uncomment to reinstate)
   # - title: "Guide"
