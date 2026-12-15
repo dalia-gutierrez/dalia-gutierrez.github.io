@@ -539,3 +539,144 @@ button.contact-link {
 .page__content a.contact-link:hover {
   text-decoration: none;
 }
+
+/* ==========================================================================
+   Personal page: sections and entries that open and close when their title
+   (or the triangle to its right) is pressed. All start closed.
+   ========================================================================== */
+
+.personal-section,
+.personal-item {
+  > summary {
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+}
+
+.personal-section {
+  /* Same size and spacing as the section titles on the Research page. */
+  > summary {
+    margin: 2em 0 1em;
+    padding-bottom: 0.8em;
+    border-bottom: 1px solid var(--global-border-color);
+
+    h2 {
+      display: inline;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      font-size: 1.4em;
+    }
+  }
+}
+
+.personal-item {
+  > summary {
+    margin-top: 1.2em;
+
+    h2 {
+      display: inline;
+    }
+
+    p {
+      margin: 0.25em 0 0;
+    }
+  }
+
+  > summary ~ * {
+    margin-top: 0.8em;
+  }
+}
+
+/* Triangle to the right of a title; it turns to point down when open. */
+.toggle-triangle {
+  display: inline-block;
+  margin-left: 0.5em;
+  width: 0;
+  height: 0;
+  border-top: 0.32em solid transparent;
+  border-bottom: 0.32em solid transparent;
+  border-left: 0.5em solid currentColor;
+  vertical-align: 0.12em;
+  transition: transform 0.2s ease;
+}
+
+details[open] > summary .toggle-triangle {
+  transform: rotate(90deg);
+}
+
+/* Quoted verse keeps its line breaks. */
+.poem {
+  white-space: pre-line;
+}
+
+.poem__label {
+  font-style: normal;
+  color: var(--global-text-color-light);
+}
+
+/* Music: the title opens the piece on YouTube. */
+.personal-music .archive__item-title {
+  margin-top: 1em;
+
+  .fa-youtube {
+    margin-left: 0.3em;
+    font-size: 0.9em;
+  }
+}
+
+.personal-music p {
+  margin: 0.25em 0 0;
+}
+
+/* Visual arts: pictures of equal height in rows that wrap, with the name of
+   each piece below it. */
+.art-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1.5em 1.25em;
+  margin-top: 1em;
+
+  figure {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: center;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  img {
+    display: block;
+    height: 190px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+
+    @include breakpoint($medium) {
+      height: 240px;
+    }
+
+    @include breakpoint($large) {
+      height: 280px;
+    }
+  }
+
+  /* The caption wraps to the picture's width instead of widening it. */
+  figcaption {
+    width: 0;
+    min-width: 100%;
+    margin-top: 0.5em;
+    font-family: inherit;
+    font-size: 0.8em;
+    line-height: 1.35;
+    text-align: center;
+  }
+}
