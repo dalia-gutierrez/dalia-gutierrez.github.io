@@ -592,10 +592,11 @@ button.contact-link {
   }
 }
 
-/* Triangle to the right of a title; it turns to point down when open. */
+/* Grey triangle to the left of a title; it turns to point down when open. */
 .toggle-triangle {
   display: inline-block;
-  margin-left: 0.5em;
+  margin-right: 0.55em;
+  opacity: 0.5;
   width: 0;
   height: 0;
   border-top: 0.32em solid transparent;
@@ -609,14 +610,18 @@ details[open] > summary .toggle-triangle {
   transform: rotate(90deg);
 }
 
-/* Keeps the triangle on the same line as the last word of its title. */
+/* Keeps the triangle on the same line as the first word of its title. */
 .nobr {
   white-space: nowrap;
 }
 
-/* Quoted verse keeps its line breaks. */
-.poem {
-  white-space: pre-line;
+/* Quoted verse: one paragraph per stanza, lines broken with <br>. */
+.poem p {
+  margin: 0 0 1em;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
 }
 
 .poem__label {
