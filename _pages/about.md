@@ -11,8 +11,8 @@ redirect_from:
     <img src="{{ site.baseurl }}/images/profile.png" alt="Dalia Gutierrez Valencia" fetchpriority="high">
   </div>
   <div class="about-hero__text">
-    <h1 class="page__title about-hero__title">About Me</h1>
-    <p>Hi! I'm Dalia Gutierrez Valencia. I have a master's in economics from Universidad Torcuato Di Tella, and my main research interest lies in applying economic theory to empirical questions and in contributing to a more rigorous foundation for economic analysis. I am currently working on financial economics. I am curious and always eager to learn something new!</p>
+    <h1 class="page__title about-hero__title">Dalia Gutierrez Valencia</h1>
+    <p>Hi, I'm Dalia! I have a master's in economics from Universidad Torcuato Di Tella, and my main research interest lies in applying economic theory to empirical questions and in contributing to a more rigorous foundation for economic analysis. I am currently working on financial economics. I am curious and always eager to learn something new!</p>
   </div>
 </div>
 
