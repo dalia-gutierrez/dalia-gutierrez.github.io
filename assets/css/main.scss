@@ -408,9 +408,18 @@ body {
   align-self: stretch;
   min-height: 220px;
 
+  /* Desktop: a wider, shorter crop (head and hair always visible) so the
+     photo is not much taller than the text beside it. */
   @include breakpoint($large) {
-    flex-basis: 360px;
-    min-height: 300px;
+    position: relative;
+    flex-basis: 400px;
+    min-height: 280px;
+
+    img {
+      position: absolute;
+      inset: 0;
+      object-position: 50% 17%;
+    }
   }
 
   img {
@@ -437,10 +446,30 @@ body {
   margin-bottom: 0.6em;
 }
 
-/* Phones held upright: no photo, the text uses the full width. */
+/* Phones held upright: the photo (taller than wide) fills the screen width
+   right below the top bar, and the name and text follow below it, separated
+   by the same space as between the bar and the title on other pages. */
 @media screen and (orientation: portrait) and (max-width: #{$large - 1px}) {
+  .about-hero {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
   .about-hero__photo {
-    display: none;
+    flex: none;
+    align-self: auto;
+    width: 100vw;
+    min-height: 0;
+    margin-top: -43px;
+    margin-left: calc(50% - 50vw);
+    margin-bottom: 43px;
+    aspect-ratio: 4 / 5;
+
+    img {
+      border-radius: 0;
+      object-position: 50% 20%;
+    }
   }
 }
 
