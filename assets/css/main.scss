@@ -286,6 +286,14 @@ body {
   border-bottom-color: #fff;
 }
 
+/* Inside the open burger menu (light background) the current page is
+   shown in the normal text colour, so it stays readable. */
+.greedy-nav .hidden-links .masthead__menu-item.selected a,
+.greedy-nav .hidden-links .masthead__menu-item.selected a:hover {
+  color: var(--global-text-color);
+  border-bottom-color: var(--global-text-color);
+}
+
 /* Phones: space between the bar and the page title equals the space
    between the bar's edge and the lettering inside it. Desktop: the space
    is half the bar's height. */
@@ -315,6 +323,16 @@ body {
     @include breakpoint($large) {
       min-width: calc(7.65em + 1rem + 2em);
     }
+  }
+}
+
+/* Between tablet and full desktop width, a little less space between the
+   menu items, so that all of them fit in the bar on a typical laptop
+   window (the menu shows either all of them or none). */
+@media screen and (min-width: 600px) and (max-width: #{$x-large - 1px}) {
+  .greedy-nav .visible-links li:not(:first-child) > a,
+  .greedy-nav .visible-links #theme-toggle > button {
+    margin: 0 0.6rem;
   }
 }
 
