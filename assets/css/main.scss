@@ -690,3 +690,35 @@ details[open] > summary .toggle-triangle {
     text-align: center;
   }
 }
+
+/* Photographer credit under the introduction on the home page. */
+.photo-credit {
+  margin-top: 0.8em;
+  font-size: 0.7em;
+  text-align: right;
+  opacity: 0.6;
+}
+
+/* Recognitions page: journalist and photographer line. */
+.recognition__credits {
+  margin-top: -0.6em;
+  font-size: 0.85em;
+  opacity: 0.6;
+}
+
+/* An entry title that opens a file: looks like the other entry titles,
+   with a small file icon, and takes the link colour on hover. */
+.archive__item-title a.title-link,
+.page__content a.title-link {
+  color: inherit;
+  text-decoration: none;
+
+  i {
+    margin-left: 0.4em;
+    font-size: 0.85em;
+  }
+
+  &:hover {
+    color: var(--global-link-color);
+  }
+}
