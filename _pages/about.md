@@ -1,6 +1,8 @@
 ---
 permalink: /
 title: "About Me"
+seo_title: "Dalia Gutiérrez Valencia - Economist"
+description: "Personal website of Dalia Gutiérrez Valencia (Dalia Scherazada Gutiérrez Valencia), economist working on financial economics. Master's in Economics from Universidad Torcuato Di Tella. Research, CV, recognitions and contact."
 author_profile: false
 redirect_from: 
   - /about/
