@@ -13,6 +13,7 @@ redirect_from:
   <div class="about-hero__text">
     <h1 class="page__title about-hero__title">Dalia Gutierrez Valencia</h1>
     <p>Hi, I'm Dalia! I have a master's in economics from Universidad Torcuato Di Tella, and my main research interest lies in applying economic theory to empirical questions and in contributing to a more rigorous foundation for economic analysis. I am currently working on financial economics. I am curious and always eager to learn something new!</p>
+    <p class="photo-credit">Photo: Dominique Besanson</p>
   </div>
 </div>
 
