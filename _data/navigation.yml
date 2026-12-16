@@ -29,6 +29,9 @@ main:
   - title: "CV"
     url: /cv/
 
+  - title: "Recognitions"
+    url: /recognitions/
+
   - title: "Personal"
     url: /personal/
 
