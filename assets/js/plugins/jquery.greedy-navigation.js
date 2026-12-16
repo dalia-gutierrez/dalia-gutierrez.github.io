@@ -11,71 +11,64 @@ var $vlinks = $('#site-nav .visible-links');
 var $vlinks_persist_tail = $vlinks.children("*.persist.tail");
 var $hlinks = $('#site-nav .hidden-links');
 
-var breaks = [];
+// Whether every link fits in the top bar. On narrow (portrait phone)
+// screens there is never room. Otherwise the links fit when the first one
+// starts to the right of the name, with a small gap between them.
+var minGap = 24;
 
-// Room for the menu items. On narrow (portrait phone) screens there is no
-// room, so Research, Experience and CV always go in the burger menu.
-function spaceForLinks() {
+function linksFit() {
   if (window.innerWidth < 600) {
-    return 0;
+    return false;
   }
-  return $btn.hasClass('hidden') ? $nav.width() : $nav.width() - $btn.width() - 30;
+  var $links = $vlinks.children("*:not(.persist)");
+  if ($links.length === 0) {
+    return true;
+  }
+  var firstLeft = $links.first()[0].getBoundingClientRect().left;
+  var $name = $vlinks.children(".masthead__menu-item--lg").find("a");
+  var nameRight = $name.length ? $name[0].getBoundingClientRect().right
+                               : $nav[0].getBoundingClientRect().left;
+  return firstLeft >= nameRight + minGap;
 }
 
-// Total width of the visible menu items (the name is positioned separately,
-// so the width of the list itself does not include it).
-function linksWidth() {
-  var total = 0;
-  $vlinks.children().each(function () {
-    total += $(this).outerWidth(true);
+// Puts every link back in the top bar, in its original order.
+function showAllLinks() {
+  $hlinks.children().each(function () {
+    if ($vlinks_persist_tail.length > 0) {
+      $(this).insertBefore($vlinks_persist_tail.first());
+    } else {
+      $(this).appendTo($vlinks);
+    }
   });
-  return total;
 }
 
+// Moves every link (except the name and the theme toggle) into the burger
+// menu, in their original order.
+function hideAllLinks() {
+  $vlinks.children("*:not(.persist)").appendTo($hlinks);
+}
+
+function closeMenu() {
+  $hlinks.addClass('hidden');
+  $btn.removeClass('close');
+}
+
+// All or nothing: if every link fits in the bar, show them all; otherwise
+// put them all in the burger menu.
 function updateNav() {
 
-  var availableSpace = spaceForLinks();
+  // Measure with every link in the bar and the burger button out of the way.
+  showAllLinks();
+  $btn.addClass('hidden');
 
-  // The visible list is overflowing the nav
-  if (linksWidth() > availableSpace) {
-
-    while (linksWidth() > availableSpace && $vlinks.children("*:not(.persist)").length > 0) {
-      // Record the width of the list
-      breaks.push(linksWidth());
-
-      // Move item to the hidden list
-      $vlinks.children("*:not(.persist)").last().prependTo($hlinks);
-
-      availableSpace = spaceForLinks();
-
-      // Show the dropdown btn
-      $btn.removeClass("hidden");
-    }
-
-    // The visible list is not overflowing
+  if (linksFit()) {
+    closeMenu();
+    $btn.attr("count", 0);
   } else {
-
-    // There is space for another item in the nav
-    while (breaks.length > 0 && availableSpace > breaks[breaks.length - 1]) {
-      // Move the item to the visible list
-      if ($vlinks_persist_tail.children().length > 0) {
-        $hlinks.children().first().insertBefore($vlinks_persist_tail);
-      } else {
-        $hlinks.children().first().appendTo($vlinks);
-      }
-      breaks.pop();
-    }
-
-    // Hide the dropdown btn if hidden list is empty
-    if (breaks.length < 1) {
-      $btn.addClass('hidden');
-      $btn.removeClass('close');
-      $hlinks.addClass('hidden');
-    }
+    hideAllLinks();
+    $btn.removeClass('hidden');
+    $btn.attr("count", $hlinks.children().length);
   }
-
-  // Keep counter updated
-  $btn.attr("count", breaks.length);
 
   // update masthead height and the body/sidebar top padding
   // (full height, even if the bar is currently shrunk by scrolling)
@@ -92,16 +85,52 @@ function updateNav() {
 
 // Window listeners
 
-$(window).on('resize', function () {
+// Measure right away, and once more after the bar has finished resizing
+// (its lettering changes size smoothly, which takes a moment).
+var settleTimer = null;
+function updateNavNowAndLater() {
   updateNav();
-});
-screen.orientation.addEventListener("change", function () {
-  updateNav();
-});
+  clearTimeout(settleTimer);
+  settleTimer = setTimeout(updateNav, 400);
+}
+
+$(window).on('resize', updateNavNowAndLater);
+if (screen.orientation) {
+  screen.orientation.addEventListener("change", updateNavNowAndLater);
+}
 
 $btn.on('click', function () {
   $hlinks.toggleClass('hidden');
   $(this).toggleClass('close');
 });
 
+// Close the open burger menu when the page is clicked or tapped anywhere
+// outside the menu and its button, or when Escape is pressed.
+$(document).on('click', function (e) {
+  if ($hlinks.hasClass('hidden')) {
+    return;
+  }
+  if ($(e.target).closest($hlinks).length || $(e.target).closest($btn).length) {
+    return;
+  }
+  closeMenu();
+});
+
+$(document).on('keydown', function (e) {
+  if (e.key === 'Escape' && !$hlinks.hasClass('hidden')) {
+    closeMenu();
+  }
+});
+
 updateNav();
+
+// Measure again once the web fonts and images have loaded, since the width
+// of the menu items depends on the font.
+$(window).on('load', function () {
+  updateNav();
+});
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(function () {
+    updateNav();
+  });
+}
