@@ -1,0 +1,9 @@
+{
+  "name": "cv-source",
+  "private": true,
+  "description": "Builds the one-page CV from cv_short.yml",
+  "dependencies": {
+    "docx": "9.8.1",
+    "js-yaml": "4.1.0"
+  }
+}

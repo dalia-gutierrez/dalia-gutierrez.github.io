@@ -1,0 +1,75 @@
+# One-page CV (the version for companies).
+#
+# Edit this file on GitHub and commit: the website then rebuilds
+#   files/Dalia_Gutierrez_Valencia_CV.pdf   (linked from the CV page)
+#   files/Dalia_Gutierrez_Valencia_CV.docx  (not linked; for your own use)
+# If the CV grows past one page, the website build stops with an error and the
+# site keeps the previous version, so you can shorten the text and commit again.
+#
+# Text between ** and ** is printed in bold, for example "**Languages:** English".
+
+name: "Dalia Gutierrez Valencia"
+
+# Each line is a list of items separated by " | ". An item may have a link.
+contact:
+  - - text: "Buenos Aires, Argentina"
+    - text: "+54 9 11 6661-5776"
+    - text: "alegut2000@hotmail.com"
+      link: "mailto:alegut2000@hotmail.com"
+  - - text: "linkedin.com/in/dalia-gv"
+      link: "https://www.linkedin.com/in/dalia-gv"
+    - text: "github.com/dalia-gutierrez"
+      link: "https://github.com/dalia-gutierrez"
+    - text: "dalia-gutierrez.github.io"
+      link: "https://dalia-gutierrez.github.io"
+
+sections:
+  - title: "Education"
+    entries:
+      - org: "Universidad Torcuato Di Tella (UTDT), Buenos Aires"
+        dates: "2023 – 2025"
+        role: "Master's in Economics (GPA 9.93/10, highest across all graduate programs)"
+      - org: "Universidad Torcuato Di Tella, Buenos Aires"
+        dates: "2019 – 2023"
+        role: "Bachelor's in Economics, Minor in Mathematics and Statistics (GPA 9.86/10, highest across all undergraduate programs)"
+
+  - title: "Experience"
+    entries:
+      - org: "CAF – Development Bank of Latin America and the Caribbean"
+        dates: "2026 – Present"
+        role: "External Consultant"
+        bullets:
+          - "Optimized econometric algorithms, cutting run times by 95% (46 hours) for a faster workflow"
+          - "Resolved critical inconsistencies in econometric models of technological innovation and socioeconomic issues, improving the reliability of the conclusions and of the public policies they may inform"
+      - org: "Highlighted Research"
+        dates: "2025 – Present"
+        bullets:
+          - "**A Possible Solution to the Dividend Puzzle (SSRN):** Proposed a quantitative resolution of the dividend puzzle, a 50-year-old open question on why firms pay dividends, posed by Fischer Black, co-creator of the Black–Scholes model, with implications for asset pricing"
+          - "**Master's thesis:** Using novel methods from quantum mechanics, proved a theoretical result on the irrelevance of ambiguity aversion, as opposed to risk aversion, with direct applications to decision-making and investment modeling"
+      - org: "Universidad Torcuato Di Tella (UTDT), Buenos Aires"
+        dates: "2023 – 2025"
+        role: "Teaching Assistant (Master's and Bachelor's)"
+        bullets:
+          - "Raised overall student satisfaction in a graduate mathematics course by 2 points on a 1–5 scale"
+          - "Proposed two new papers for the syllabi of the undergraduate and graduate international trade courses, keeping the coursework relevant and up to date"
+
+  - title: "Recognitions"
+    groups:
+      - title: "Awards & Honors"
+        bullets:
+          - "Gold Medal, UTDT (2025): highest GPA across all graduate programs"
+          - "Banco Santander Distinction (2024): first in GPA among about 1,121 undergraduates"
+          - "Gold Medal, UTDT (2023): highest GPA across all undergraduate programs"
+          - "Bolsa de Comercio de Buenos Aires Distinction (2019): top high school GPAs in the city"
+          - "Flag Bearer (Abanderada), high school (2018): carried the national flag for the highest GPA"
+      - title: "Scholarships & Fellowships"
+        bullets:
+          - "Teaching and Research Fellowship, UTDT (2023 – 2025): merit-based, covering most of the tuition"
+          - "Undergraduate Scholarship, UTDT (2019 – 2022): merit-based, covering most of the tuition"
+          - "High School Scholarship (2017 – 2018): merit-based, covering school fees"
+
+  - title: "Additional Information"
+    bullets:
+      - "**Languages:** English (C2, TOEFL 6/6), Spanish (Native)"
+      - "**Technical skills:** Python, MATLAB; familiar with Julia and R"
+      - "**Volunteering:** Took part in social support groups during high school and university, helping in soup kitchens and teaching children in vulnerable communities"
