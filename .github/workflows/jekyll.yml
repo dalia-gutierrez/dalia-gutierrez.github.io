@@ -43,6 +43,17 @@ jobs:
       - name: Minify JS files
         run: |
           uglifyjs assets/js/plugins/jquery.greedy-navigation.js assets/js/_main.js assets/js/theme.js -c -m -o assets/js/main.min.js
+      - name: Build one-page CV (DOCX and PDF)
+        # Source: cv-source/cv_short.yml. Stops the deploy if the CV is longer
+        # than one page or its text cannot be read in order.
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends libreoffice-writer fonts-liberation poppler-utils
+          cd cv-source
+          npm install --no-audit --no-fund
+          node build_cv.js cv_short.yml ../files/Dalia_Gutierrez_Valencia_CV.docx
+          soffice --headless --convert-to pdf --outdir ../files ../files/Dalia_Gutierrez_Valencia_CV.docx
+          bash check_cv.sh ../files/Dalia_Gutierrez_Valencia_CV.pdf
       - name: Configure GitHub Pages
         id: pages
         uses: actions/configure-pages@v6.0.0
