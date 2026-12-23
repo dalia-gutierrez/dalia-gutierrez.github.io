@@ -171,6 +171,8 @@ include:
   - _pages
   - files
 exclude:
+  # Source of the one-page CV (built into files/ by the deploy workflow)
+  - cv-source
   # Sample content from the template (kept in the repository, not published)
   - _posts
   - _portfolio
