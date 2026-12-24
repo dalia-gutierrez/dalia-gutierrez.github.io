@@ -740,3 +740,8 @@ details[open] > summary .toggle-triangle {
     color: var(--global-link-color);
   }
 }
+
+/* Readable descriptions: same size as body text (as on the Personal page);
+   the venue/date line stays between the description and the title */
+.archive__item-excerpt { font-size: 1em; }
+.archive__item > p:not(.archive__item-excerpt) { font-size: 1.1em; }
